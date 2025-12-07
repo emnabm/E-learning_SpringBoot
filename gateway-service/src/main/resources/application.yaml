@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # Auth Service Routes
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+          filters:
+            - RewritePath=/auth/(?<segment>.*), /${segment}
+
+        # Student Service Routes
+        - id: student-service
+          uri: lb://student-service
+          predicates:
+            - Path=/students/**,/enrollments/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # Course Service Routes
+        - id: course-service-public
+          uri: lb://course-service
+          predicates:
+            - Path=/courses/**
+            - Method=GET
+
+        - id: course-service-protected
+          uri: lb://course-service
+          predicates:
+            - Path=/courses/**
+            - Method=POST,PUT,DELETE
+          filters:
+            - JwtAuthenticationFilter
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
