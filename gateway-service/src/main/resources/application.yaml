@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8089
 
 spring:
   application:
@@ -26,7 +26,7 @@ spring:
             - Path=/students/**,/enrollments/**
           filters:
             - JwtAuthenticationFilter
-
+        
         # Course Service Routes
         - id: course-service-public
           uri: lb://course-service
