@@ -2,7 +2,7 @@ package tn.elearning.student_service;
 
 import java.io.Serializable;
 
-public class EnrollmentDto implements Serializable {
+public class EnrollmentDto  {
     private Long studentId;
     private Long courseId;
     private String studentEmail;

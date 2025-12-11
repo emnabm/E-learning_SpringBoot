@@ -2,7 +2,7 @@ package tn.elearning.course_service;
 
 import java.io.Serializable;
 
-public class ModuleNotificationDto implements Serializable {
+public class ModuleNotificationDto {
     private Long courseId;
     private String courseTitle;
     private String moduleTitle;

@@ -17,7 +17,8 @@ spring:
           predicates:
             - Path=/auth/**
           filters:
-            - RewritePath=/auth/(?<segment>.*), /${segment}
+            - RewritePath=/auth/(?<segment>.*), /auth/${segment}
+
 
         # Student Service Routes
         - id: student-service
